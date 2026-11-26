@@ -33,6 +33,8 @@ Desenvolver um site utilizando HTML, CSS e JavaScript, aplicando conceitos de de
 - WhatsApp (wa.me) não é uma API e sim um link direto, disponibilizado pelo proprio WhatsApp que permite redirecionar para uma conversa com o número já cadastrado.
 - GitHub
 
+- https://github.com/marizaproena/chaveiro-joinville/blob/main/img/imagem.png?raw=true (print do whats)
+
 ## Organização do projeto
 
 - `index.html` – Página inicial e formulário de atendimento.
