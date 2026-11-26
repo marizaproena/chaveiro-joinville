@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chaveiro Joinville | Início</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+
+<body>
+  <header>
+    <h1>🔑 Chaveiro Joinville</h1>
+    <nav><a href="index.html" aria-current="page">Início</a><a href="servicos.html">Serviços</a></nav>
+  </header>
+
+  <main class="container inicio">
+    <section class="destaque">
+      <img src="img/cartao-chaveiro.png" alt="Cartão de visita do Chaveiro Joinville">
+      <div>
+        <h2>Precisou de chaveiro?</h2>
+        <p class="impacto">Atendimento residencial, automotivo e comercial.</p>
+        <a class="botao" href="#contato">Solicitar atendimento</a>
+      </div>
+    </section>
+    <section id="contato">
+      <h2>Solicite atendimento</h2>
+      <p>Informe seus dados, o endereço será consultado.</p>
+
+      <!-- enviado por app.js -->
+      <form id="formulario"> 
+        <label for="nome">Nome</label> <!-- minimo de caracteres -->
+        <input id="nome" required minlength="2" placeholder="Seu nome"> <!--placeholder é o atributo que mostra uma dica antes de preencher-->
+        <label for="servico">Serviço</label> 
+        <select id="servico" required>
+          <option value="">Selecione</option>
+          <option>Cópia de chaves</option>
+          <option>Chave tetra</option>
+          <option>Chave automotiva</option>
+          <option>Codificação de chave</option>
+          <option>Abertura de portas</option>
+          <option>Troca de fechadura</option>
+        </select>
+        <label for="cep">CEP</label>
+        <div class="linha">
+          <input id="cep" placeholder="00000000" maxlength="9" required>
+          <button type="button" id="buscar">Buscar CEP</button></div>
+        <p id="mensagem" aria-live="polite"></p> <!-- aria-live avisa leitores de tela quando o texto muda -->
+        <label for="endereco">Endereço</label>
+        <input id="endereco" readonly placeholder="CEP"> <!--readonly, o usuário não digita, só a API preenche-->
+        <button class="botao" type="submit">Enviar pelo WhatsApp</button>
+      </form>
+    </section>
+  </main>
+  <!-- dados do RODAPÉ -->
+  <footer>
+    <p>Rua Joinville, 2725 — São Pedro, São José dos Pinhais/PR — Loja 2</p>
+    <p>(41) 92007-7230</p>
+  </footer>
+</body>
+
+</html>
