@@ -1,0 +1,170 @@
+/* define a borda e padding passam a ser contados dentro da largura dos elementos */
+* {box-sizing: border-box;} 
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f6f6f6;
+  color: #222;
+
+  /* Mantém o rodapé no final da página */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+/* CABEÇALHO E RODAPÉ*/
+header, footer {background: #191919; 
+  color: white;
+  text-align: center;
+  padding: 18px;}
+header h1 {color: #ffc928;}
+
+/* liks de navegação*/
+nav {display: flex;
+  justify-content: center;
+  gap: 24px;}
+nav a:link    { color: #ffc928; } 
+nav a:visited { color: #e4b7ff; } 
+nav a:hover   { color: #8de5ff; 
+  text-decoration: underline; } /*define o sublinahdo */
+nav a:active  { color: #ffffff; }
+
+.container { /* limita a largura e centraliza o conteúdo */
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 20px;}
+/* Grid da página inicial: apresentação e formulário lado a lado. */
+.inicio {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 24px;
+}
+
+.destaque img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  border: 2px solid #ffc928;
+}/* seletor de elemento + classe, deixa o texto em negrito */
+p.impacto {font-weight: bold;} 
+
+.botao:link, .botao:visited, button { display: inline-block;
+  background: #ffc928;
+  color: #171717;
+  border: 0;
+  border-radius: 6px;
+  padding: 12px 16px;
+  cursor: pointer;
+  font-weight: bold;}
+/* FORMULÁRIO: campos empilhados na vertical */
+form {
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+input,
+select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #aaa;
+  border-radius: 5px;
+}
+/* Linha do CEP (Flexbox): campo de texto e botão lado a lado */
+.linha {display: flex;
+  gap: 10px; /*define espaço entre eles)*/}
+#mensagem {
+  min-height: 20px;
+  margin: 0;}
+/* GRADE DE SERVIÇOS (CSS Grid): 3 colunas de mesmo tamanho (1fr) */
+.grade {display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;}
+/* CARD: caixa branca com borda arredondada para cada serviço */
+.card {
+  background: white;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+/* MEDIA QUERY: em telas de até 650px (celulares) o layout se adapta */
+@media (max-width: 650px) {
+
+  /* Grade: de 3 colunas para 1 coluna */
+  .grade {
+    grid-template-columns: 1fr;
+  }
+  /* Linha do CEP: campo e botão um embaixo do outro */
+  .linha {
+    flex-direction: column;
+  }
+}
+
+header { border-bottom: 3px solid #ffc928; }
+
+nav { gap: 12px; flex-wrap: wrap; }
+nav a { padding: 6px 10px; border-radius: 6px; }
+
+nav a[aria-current="page"] {
+  background: #ffc928;
+  color: #171717;
+  font-weight: bold;
+}
+
+.destaque, #contato {
+  padding: 20px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+}
+
+.destaque h2 {
+  margin-top: 0;
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+}
+
+form label { font-weight: bold; }
+.card { border-top: 3px solid #ffc928; }
+.card h3 { margin-top: 0; }
+
+/* Realce do cursor e cor durante o clique ou toque. */
+.botao:hover, button:hover { background: #ffdb69; }
+
+nav a:active, nav a[aria-current="page"]:active,
+.botao:active, button:active {
+  background: #8a4700;
+  color: white;
+}
+
+a:focus-visible, button:focus-visible,
+input:focus-visible, select:focus-visible {
+  outline: 2px solid #1766a5;
+  outline-offset: 3px;
+}
+
+@media (max-width: 650px) {
+  .inicio { grid-template-columns: 1fr; }
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+footer {
+  margin-top: auto;
+  flex-shrink: 0;
+}
